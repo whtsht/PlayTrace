@@ -4,6 +4,9 @@ Rails.application.routes.draw do
       get :unplayed
       get :played
       post :auto_fill_from_url
+      get :pick_games
+      get :pick_unplayed
+      get :pick_played
     end
     member do
       get :edit_play_record

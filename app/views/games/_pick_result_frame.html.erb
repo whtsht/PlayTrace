@@ -1,0 +1,38 @@
+<%= turbo_frame_tag "pick_result" do %>
+  <div style="border: 2px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 5px;">
+    
+    <% if game.image.attached? %>
+      <div style="margin-bottom: 20px;">
+        <%= image_tag game.image, style: "max-width: 200px; max-height: 200px;" %>
+      </div>
+    <% end %>
+
+    <h3><%= game.title %></h3>
+    
+    <% if game.url.present? %>
+      <p>
+        <strong>URL:</strong>
+        <%= link_to game.url, game.url, target: "_blank" %>
+      </p>
+    <% end %>
+
+    <% if game.description.present? %>
+      <p>
+        <strong>説明:</strong>
+        <%= game.description %>
+      </p>
+    <% end %>
+
+    <p>
+      <strong>ステータス:</strong>
+      <%= game.status %>
+    </p>
+
+    <div style="margin: 20px 0;">
+      <%= link_to "詳細を見る", game, class: "btn btn-primary" %>
+      <%= link_to "もう一度選ぶ", pick_unplayed_games_path, 
+                  class: "btn btn-secondary",
+                  data: { turbo_frame: "pick_result" } %>
+    </div>
+  </div>
+<% end %>

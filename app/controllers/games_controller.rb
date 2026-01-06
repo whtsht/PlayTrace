@@ -94,6 +94,28 @@ class GamesController < ApplicationController
     end
   end
 
+  def pick_games
+    # ゲームを選ぶ画面表示用
+  end
+
+  def pick_unplayed
+    @game = Game.pick_unplayed
+    if @game
+      render partial: "pick_result_frame", locals: { game: @game }
+    else
+      render partial: "pick_no_result_frame", locals: { message: "未プレイのゲームがありません。" }
+    end
+  end
+
+  def pick_played
+    @game = Game.pick_played
+    if @game
+      render partial: "pick_result_frame", locals: { game: @game }
+    else
+      render partial: "pick_no_result_frame", locals: { message: "選択可能なゲームがありません。" }
+    end
+  end
+
   def to_absolute_image_url(url, image_url)
     if image_url && !image_url.start_with?('http')
       uri = URI.parse(url)

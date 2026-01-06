@@ -1,0 +1,21 @@
+<h1>ゲームを選ぶ</h1>
+
+<div style="margin: 20px 0;">
+  <%= link_to "未プレイゲームから1つ選ぶ", pick_unplayed_games_path, 
+              method: :get, class: "btn btn-primary", 
+              style: "display: block; margin: 10px 0; padding: 10px;",
+              data: { turbo_frame: "pick_result" } %>
+              
+  <%= link_to "遊んだゲームから1つ選ぶ", pick_played_games_path, 
+              method: :get, class: "btn btn-secondary", 
+              style: "display: block; margin: 10px 0; padding: 10px;",
+              data: { turbo_frame: "pick_result" } %>
+</div>
+
+<%= turbo_frame_tag "pick_result" do %>
+  <div id="result_placeholder" style="text-align: center; color: #666; margin: 20px 0;">
+    上のボタンをクリックしてゲームを選んでください
+  </div>
+<% end %>
+
+<%= link_to "戻る", unplayed_games_path %>
