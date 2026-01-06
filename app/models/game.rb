@@ -1,4 +1,6 @@
 class Game < ApplicationRecord
+  has_one_attached :image
+  
   enum :status, { unplayed: 0, played: 1, replay_someday: 2, replay_soon: 3 }
 
   validates :title, presence: true

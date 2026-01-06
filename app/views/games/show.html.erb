@@ -1,5 +1,11 @@
 <h1><%= @game.title %></h1>
 
+<% if @game.image.attached? %>
+  <div style="margin-bottom: 20px;">
+    <%= image_tag @game.image, style: "max-width: 200px; max-height: 200px;" %>
+  </div>
+<% end %>
+
 <p>
   <strong>URL:</strong>
   <% if @game.url.present? %>

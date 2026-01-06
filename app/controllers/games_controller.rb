@@ -50,7 +50,7 @@ class GamesController < ApplicationController
   private
 
   def game_params
-    params.require(:game).permit(:title, :url, :description)
+    params.require(:game).permit(:title, :url, :description, :image)
   end
 
   def play_record_params
