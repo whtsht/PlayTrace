@@ -1,0 +1,46 @@
+<h1><%= @game.title %> - プレイ記録</h1>
+
+<%= form_with(model: @game, url: update_play_record_game_path(@game), method: :patch, local: true) do |form| %>
+  <% if @game.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@game.errors.count, "error") %> prohibited this record from being saved:</h2>
+      <ul>
+        <% @game.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :playtime, "プレイ時間（分）" %>
+    <%= form.number_field :playtime %>
+  </div>
+
+  <div class="field">
+    <%= form.label :diary, "日記" %>
+    <%= form.text_area :diary, rows: 5 %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status, "ステータス" %>
+    <div>
+      <%= form.radio_button :status, :replay_soon %>
+      <%= form.label :status_replay_soon, "近いうちにまた遊ぶ" %>
+    </div>
+    <div>
+      <%= form.radio_button :status, :replay_someday %>
+      <%= form.label :status_replay_someday, "またいつか遊ぶ" %>
+    </div>
+    <div>
+      <%= form.radio_button :status, :played %>
+      <%= form.label :status_played, "十分遊んだ" %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "保存", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<%= link_to "戻る", @game %>

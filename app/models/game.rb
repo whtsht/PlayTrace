@@ -1,0 +1,14 @@
+class Game < ApplicationRecord
+  enum :status, { unplayed: 0, played: 1, replay_someday: 2, replay_soon: 3 }
+
+  validates :title, presence: true
+  validates :url, presence: true
+
+  before_create :set_default_status
+
+  private
+
+  def set_default_status
+    self.status ||= :unplayed
+  end
+end

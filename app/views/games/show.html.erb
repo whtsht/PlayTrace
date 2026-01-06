@@ -1,0 +1,37 @@
+<h1><%= @game.title %></h1>
+
+<p>
+  <strong>URL:</strong>
+  <% if @game.url.present? %>
+    <%= link_to @game.url, @game.url, target: "_blank" %>
+  <% end %>
+</p>
+
+<p>
+  <strong>説明:</strong>
+  <%= @game.description %>
+</p>
+
+<p>
+  <strong>ステータス:</strong>
+  <%= @game.status %>
+</p>
+
+<% if @game.unplayed? %>
+  <%= button_to "遊んだ", edit_play_record_game_path(@game), method: :get, class: "btn btn-primary" %>
+<% else %>
+  <p>
+    <strong>プレイ時間:</strong>
+    <%= @game.playtime %>分
+  </p>
+
+  <p>
+    <strong>日記:</strong>
+    <%= simple_format(@game.diary) %>
+  </p>
+<% end %>
+
+<%= button_to "削除", game_path(@game), method: :delete, 
+             confirm: "本当に削除しますか？", 
+             class: "btn btn-danger" %> |
+<%= link_to "戻る", unplayed_games_path %>

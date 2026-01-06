@@ -1,0 +1,11 @@
+<h1><%= @status.present? ? @status : "すべて" %></h1>
+
+<% if params[:action] == 'unplayed' %>
+  <%= link_to "ゲーム追加", new_game_path %>
+<% end %>
+
+<ul>
+  <% @games.each do |game| %>
+    <li><%= link_to game.title, game %></li>
+  <% end %>
+</ul>

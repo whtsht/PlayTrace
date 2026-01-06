@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  url: MyString
+  description: MyText
+  playtime: 1
+  diary: MyText
+  status: 1
+
+two:
+  title: MyString
+  url: MyString
+  description: MyText
+  playtime: 1
+  diary: MyText
+  status: 1
