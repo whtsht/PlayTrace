@@ -1,46 +1,53 @@
-<%= form_with(model: game, local: true) do |form| %>
-  <% if game.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(game.errors.count, "error") %> prohibited this game from being saved:</h2>
-      <ul>
-        <% game.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<div class="max-w-2xl mx-auto bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 p-6 border border-cyber-border-subtle">
+  <%= form_with(model: game, local: true, class: "space-y-6") do |form| %>
+    <% if game.errors.any? %>
+      <div class="bg-red-950 border border-red-700 rounded-md p-4">
+        <h3 class="font-bold text-red-300 mb-2"><%= pluralize(game.errors.count, "error") %> prohibited this game from being saved:</h3>
+        <ul class="list-disc list-inside space-y-1">
+          <% game.errors.full_messages.each do |message| %>
+            <li class="text-sm text-red-400"><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-cyber-green-500">サイトURL</label>
+      <div class="flex rounded-md shadow-sm">
+        <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-cyber-border-dim bg-cyber-dark text-cyber-text-muted text-sm">https://</span>
+        <%= form.url_field :url, id: "game_url_field", placeholder: "example.com/game", class: "flex-1 min-w-0 block w-full px-3 py-2 rounded-none border border-cyber-border-dim bg-cyber-dark text-cyber-text-primary focus:ring-cyber-green-500 focus:border-cyber-green-500 placeholder-cyber-text-muted" %>
+        <button type="button" id="auto_fill_btn" class="inline-flex items-center px-4 py-2 border border-l-0 border-cyber-border-dim rounded-r-md bg-cyber-green-600 text-cyber-black text-sm font-medium hover:bg-cyber-green-500 focus:outline-none focus:ring-2 focus:ring-cyber-green-500 shadow-lg shadow-cyber-green-900/50 transition-all">自動入力</button>
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <label for="game_title_field" class="block text-sm font-medium text-cyber-green-500">タイトル</label>
+      <%= form.text_field :title, id: "game_title_field", class: "block w-full px-3 py-2 border border-cyber-border-dim bg-cyber-dark rounded-md shadow-sm text-cyber-text-primary focus:outline-none focus:ring-cyber-green-500 focus:border-cyber-green-500 sm:text-sm placeholder-cyber-text-muted", placeholder: "ゲームタイトルを入力" %>
+    </div>
+
+    <div class="space-y-2">
+      <label for="game_description_field" class="block text-sm font-medium text-cyber-green-500">説明</label>
+      <%= form.text_area :description, id: "game_description_field", rows: 4, class: "block w-full px-3 py-2 border border-cyber-border-dim bg-cyber-dark rounded-md shadow-sm text-cyber-text-primary focus:outline-none focus:ring-cyber-green-500 focus:border-cyber-green-500 sm:text-sm resize-none placeholder-cyber-text-muted", placeholder: "ゲームの説明を入力してください" %>
+    </div>
+
+    <div class="space-y-2">
+      <div id="preview_image" class="mb-4 hidden">
+        <div class="bg-cyber-dark rounded-lg p-4 border border-cyber-border-bright">
+          <img id="preview_img" class="w-24 h-24 object-contain mx-auto" />
+          <p class="text-sm text-center mt-2 text-cyber-text-secondary">別の画像を使いたい場合は画像ファイルをアップロードしてください。</p>
+        </div>
+      </div>
+      <label for="game_image" class="block text-sm font-medium text-cyber-green-500">アイコン画像</label>
+      <%= form.file_field :image, id: "game_image", class: "block w-full text-sm text-cyber-text-secondary file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-cyber-green-900 file:text-cyber-green-400 hover:file:bg-cyber-green-800 file:cursor-pointer" %>
+    </div>
+
+    <%= hidden_field_tag :auto_fill_image_url, "", id: "auto_fill_image_url_field" %>
+
+    <div class="pt-4">
+      <%= form.submit class: "w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-lg shadow-cyber-green-600/50 text-sm font-medium text-cyber-black bg-cyber-green-600 hover:bg-cyber-green-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyber-green-500 transition-all duration-200" %>
     </div>
   <% end %>
-  
-  <div class="field">
-    <%= form.label :url %>
-    <%= form.url_field :url, id: "game_url_field" %>
-    <button type="button" id="auto_fill_btn">自動入力</button>
-  </div>
-
-  <div class="field">
-    <%= form.label :title %>
-    <%= form.text_field :title, id: "game_title_field" %>
-  </div>
-
-  <div class="field">
-    <%= form.label :description %>
-    <%= form.text_area :description, id: "game_description_field" %>
-  </div>
-
-  <div class="field">
-    <div id="preview_image" style="margin-top: 10px; display: none;">
-      <img id="preview_img" style="max-width: 100px; max-height: 100px;" />
-      <p>別の画像を使いたい場合は画像ファイルをアップロードしてください。</p>
-    </div>
-    <%= form.label :image, "アイコン画像" %>
-    <%= form.file_field :image %>
-  </div>
-  
-  <%= hidden_field_tag :auto_fill_image_url, "", id: "auto_fill_image_url_field" %>
-
-  <div class="actions">
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>
 
 <script>
 document.addEventListener('turbo:load', function() {
@@ -78,7 +85,7 @@ document.addEventListener('turbo:load', function() {
         if (data.image_url) {
           previewImg.src = data.image_url;
           autoFillImageUrlField.value = data.image_url;
-          previewImage.style.display = 'block';
+          previewImage.classList.remove('hidden');
         }
         alert('情報を取得しました！');
       } else {

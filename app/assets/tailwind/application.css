@@ -1,1 +1,58 @@
 @import "tailwindcss";
+
+@theme {
+  /* Cyberpunk Dark Backgrounds */
+  --color-cyber-black: #000000;
+  --color-cyber-darker: #0a0e14;
+  --color-cyber-dark: #0f1419;
+  --color-cyber-darkest: #050608;
+
+  /* Cyberpunk Green Palette */
+  --color-cyber-green-50: #e6fff2;
+  --color-cyber-green-100: #b3ffd9;
+  --color-cyber-green-200: #80ffbf;
+  --color-cyber-green-300: #4dffa6;
+  --color-cyber-green-400: #1aff8c;
+  --color-cyber-green-500: #00ff6a;
+  --color-cyber-green-600: #00cc55;
+  --color-cyber-green-700: #009940;
+  --color-cyber-green-800: #00662b;
+  --color-cyber-green-900: #003315;
+
+  /* Cyberpunk Cyan Accent */
+  --color-cyber-cyan-300: #6dffff;
+  --color-cyber-cyan-400: #3dffff;
+  --color-cyber-cyan-500: #00ffff;
+  --color-cyber-cyan-600: #00cccc;
+
+  /* Cyberpunk Text Colors */
+  --color-cyber-text-primary: #e0ffe0;
+  --color-cyber-text-secondary: #a0ffa0;
+  --color-cyber-text-muted: #608060;
+
+  /* Cyberpunk Borders */
+  --color-cyber-border-bright: #00ff6a;
+  --color-cyber-border-dim: #00662b;
+  --color-cyber-border-subtle: #003315;
+}
+
+/* Fix browser autofill styles to maintain cyberpunk theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e0ffe0 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #0f1419 inset !important;
+  box-shadow: 0 0 0px 1000px #0f1419 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input:-webkit-autofill::first-line {
+  font-family: inherit;
+  font-size: inherit;
+}

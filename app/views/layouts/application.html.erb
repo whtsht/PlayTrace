@@ -21,18 +21,18 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-
-    <!-- Use daisyUI from CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
 
-  <body>
-    <nav>
-      <%= link_to "未プレイ", unplayed_games_path %> |
-      <%= link_to "プレイ済み", played_games_path %> |
-      <%= link_to "ゲームを選ぶ", pick_games_games_path %>
-    </nav>
-    <%= yield %>
+  <body class="bg-cyber-black min-h-screen text-cyber-text-primary">
+    <div class="max-w-[70%] mx-auto">
+      <nav class="bg-cyber-darker shadow-lg shadow-cyber-green-900/20 mb-6 p-4 rounded-lg border border-cyber-border-subtle">
+        <div class="flex space-x-4">
+          <%= link_to "未プレイ", unplayed_games_path, class: "px-4 py-2 rounded-md font-medium transition-all duration-300 #{params[:action] == 'unplayed' ? 'bg-cyber-green-600 text-cyber-black shadow-lg shadow-cyber-green-600/50' : 'text-cyber-text-secondary hover:bg-cyber-dark hover:text-cyber-green-400 border border-cyber-border-dim hover:border-cyber-border-bright'}" %>
+          <%= link_to "プレイ済み", played_games_path, class: "px-4 py-2 rounded-md font-medium transition-all duration-300 #{params[:action] == 'played' ? 'bg-cyber-green-600 text-cyber-black shadow-lg shadow-cyber-green-600/50' : 'text-cyber-text-secondary hover:bg-cyber-dark hover:text-cyber-green-400 border border-cyber-border-dim hover:border-cyber-border-bright'}" %>
+          <%= link_to "ゲームを選ぶ", pick_games_games_path, class: "px-4 py-2 rounded-md font-medium transition-all duration-300 #{params[:action] == 'pick_games' ? 'bg-cyber-green-600 text-cyber-black shadow-lg shadow-cyber-green-600/50' : 'text-cyber-text-secondary hover:bg-cyber-dark hover:text-cyber-green-400 border border-cyber-border-dim hover:border-cyber-border-bright'}" %>
+        </div>
+      </nav>
+      <%= yield %>
+    </div>
   </body>
 </html>

@@ -1,16 +1,16 @@
 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 p-4">
   <% @games.each do |game| %>
-    <div class="card bg-base-100 shadow-sm hover:shadow-md transition-shadow">
-      <%= link_to game, class: "block" do %>
-        <figure class="aspect-square bg-base-200 flex items-center justify-center">
+    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/20 hover:shadow-cyber-green-600/30 transition-all duration-300 overflow-hidden border border-cyber-border-subtle hover:border-cyber-border-bright">
+      <%= link_to game, class: "block group" do %>
+        <div class="aspect-square bg-cyber-dark flex items-center justify-center relative overflow-hidden">
           <% if game.image.attached? %>
-            <%= image_tag game.image, alt: game.title, class: "w-full h-full object-contain" %>
+            <%= image_tag game.image, alt: game.title, class: "w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" %>
           <% else %>
-            <div class="text-5xl opacity-60">📱</div>
+            <div class="text-5xl text-cyber-green-500">📱</div>
           <% end %>
-        </figure>
-        <div class="card-body p-2">
-          <h2 class="card-title text-sm justify-center text-center leading-tight">
+        </div>
+        <div class="p-3">
+          <h2 class="text-sm font-medium text-cyber-text-primary text-center leading-tight group-hover:text-cyber-green-400 transition-colors truncate">
             <%= game.title %>
           </h2>
         </div>
@@ -20,7 +20,7 @@
 </div>
 
 <% if params[:action] == 'unplayed' %>
-  <div class="p-4">
-    <%= link_to "ゲーム追加", new_game_path, class: "btn btn-primary" %>
+  <div class="p-4 text-center">
+    <%= link_to "ゲーム追加", new_game_path, class: "inline-flex items-center px-6 py-3 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 hover:shadow-cyber-green-500/50 transition-all duration-200" %>
   </div>
 <% end %>

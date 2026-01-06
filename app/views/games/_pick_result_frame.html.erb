@@ -1,31 +1,27 @@
 <%= turbo_frame_tag "pick_result" do %>
-  <div style="border: 2px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 5px;">
-    
+  <div class="border-2 border-cyber-border-bright bg-cyber-dark p-6 rounded-lg shadow-lg shadow-cyber-green-600/30">
     <% if game.image.attached? %>
-      <div style="margin-bottom: 20px;">
-        <%= image_tag game.image, style: "max-width: 200px; max-height: 200px;" %>
+      <div class="mb-6 flex justify-center">
+        <%= image_tag game.image, class: "max-w-xs max-h-64 rounded-lg border border-cyber-border-bright shadow-lg shadow-cyber-green-900/50" %>
       </div>
     <% end %>
 
-    <h3><%= game.title %></h3>
-    
-    <% if game.url.present? %>
-      <p>
-        <strong>URL:</strong>
-        <%= link_to game.url, game.url, target: "_blank" %>
-      </p>
-    <% end %>
+    <h3 class="text-2xl font-bold text-cyber-green-400 mb-4"><%= game.title %></h3>
 
-    <% if game.description.present? %>
-      <p>
-        <strong>説明:</strong>
-        <%= game.description %>
-      </p>
-    <% end %>
+    <div class="space-y-3">
+      <% if game.url.present? %>
+        <div>
+          <strong class="text-cyber-green-500">URL:</strong>
+          <%= link_to game.url, game.url, target: "_blank", class: "text-cyber-cyan-400 hover:text-cyber-cyan-300 underline ml-2" %>
+        </div>
+      <% end %>
 
-    <p>
-      <strong>ステータス:</strong>
-      <%= game.status %>
-    </p>
+      <% if game.description.present? %>
+        <div>
+          <strong class="text-cyber-green-500">説明:</strong>
+          <p class="text-cyber-text-primary mt-1"><%= game.description %></p>
+        </div>
+      <% end %>
+    </div>
   </div>
 <% end %>

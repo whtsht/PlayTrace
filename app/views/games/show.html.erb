@@ -1,43 +1,52 @@
-<h1><%= @game.title %></h1>
+<div class="max-w-2xl mx-auto p-6">
+  <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
+    <h1 class="text-3xl font-bold text-cyber-green-400 mb-6 border-b border-cyber-border-dim pb-4"><%= @game.title %></h1>
 
-<% if @game.image.attached? %>
-  <div style="margin-bottom: 20px;">
-    <%= image_tag @game.image, style: "max-width: 200px; max-height: 200px;" %>
+    <% if @game.image.attached? %>
+      <div class="mb-6">
+        <%= image_tag @game.image, class: "max-w-xs max-h-64 rounded-lg border border-cyber-border-bright shadow-lg shadow-cyber-green-900/50" %>
+      </div>
+    <% end %>
+
+    <div class="space-y-4 mb-6">
+      <div class="bg-cyber-dark p-4 rounded-md border border-cyber-border-subtle">
+        <strong class="text-cyber-green-500">URL:</strong>
+        <% if @game.url.present? %>
+          <%= link_to @game.url, @game.url, target: "_blank", class: "text-cyber-cyan-400 hover:text-cyber-cyan-300 underline ml-2" %>
+        <% end %>
+      </div>
+
+      <div class="bg-cyber-dark p-4 rounded-md border border-cyber-border-subtle">
+        <strong class="text-cyber-green-500">説明:</strong>
+        <p class="text-cyber-text-primary mt-2"><%= @game.description %></p>
+      </div>
+
+      <div class="bg-cyber-dark p-4 rounded-md border border-cyber-border-subtle">
+        <strong class="text-cyber-green-500">ステータス:</strong>
+        <span class="text-cyber-text-primary ml-2"><%= I18n.t("activerecord.attributes.game.statuses.#{@game.status}") %></span>
+      </div>
+
+      <% unless @game.unplayed? %>
+        <div class="bg-cyber-dark p-4 rounded-md border border-cyber-border-subtle">
+          <strong class="text-cyber-green-500">プレイ時間:</strong>
+          <span class="text-cyber-text-primary ml-2"><%= @game.playtime %>分</span>
+        </div>
+
+        <div class="bg-cyber-dark p-4 rounded-md border border-cyber-border-subtle">
+          <strong class="text-cyber-green-500">日記:</strong>
+          <div class="text-cyber-text-primary mt-2"><%= simple_format(@game.diary) %></div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex gap-4 pt-4 border-t border-cyber-border-dim">
+      <% if @game.unplayed? %>
+        <%= button_to "遊んだ", edit_play_record_game_path(@game), method: :get, class: "inline-flex items-center px-4 py-2 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 transition-all" %>
+      <% end %>
+      <%= button_to "削除", game_path(@game), method: :delete,
+                   data: { confirm: "本当に削除しますか？" },
+                   class: "inline-flex items-center px-4 py-2 bg-red-900 text-red-300 border border-red-700 font-medium rounded-md hover:bg-red-800 hover:border-red-600 transition-colors" %>
+      <%= link_to "戻る", unplayed_games_path, class: "inline-flex items-center px-4 py-2 text-cyber-text-secondary border border-cyber-border-dim rounded-md hover:border-cyber-border-bright hover:text-cyber-green-400 transition-colors" %>
+    </div>
   </div>
-<% end %>
-
-<p>
-  <strong>URL:</strong>
-  <% if @game.url.present? %>
-    <%= link_to @game.url, @game.url, target: "_blank" %>
-  <% end %>
-</p>
-
-<p>
-  <strong>説明:</strong>
-  <%= @game.description %>
-</p>
-
-<p>
-  <strong>ステータス:</strong>
-  <%= @game.status %>
-</p>
-
-<% if @game.unplayed? %>
-  <%= button_to "遊んだ", edit_play_record_game_path(@game), method: :get, class: "btn btn-primary" %>
-<% else %>
-  <p>
-    <strong>プレイ時間:</strong>
-    <%= @game.playtime %>分
-  </p>
-
-  <p>
-    <strong>日記:</strong>
-    <%= simple_format(@game.diary) %>
-  </p>
-<% end %>
-
-<%= button_to "削除", game_path(@game), method: :delete, 
-             confirm: "本当に削除しますか？", 
-             class: "btn btn-danger" %> |
-<%= link_to "戻る", unplayed_games_path %>
+</div>
