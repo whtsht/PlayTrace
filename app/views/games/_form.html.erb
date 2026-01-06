@@ -9,28 +9,90 @@
       </ul>
     </div>
   <% end %>
-
+  
   <div class="field">
-    <%= form.label :title %>
-    <%= form.text_field :title %>
+    <%= form.label :url %>
+    <%= form.url_field :url, id: "game_url_field" %>
+    <button type="button" id="auto_fill_btn">自動入力</button>
   </div>
 
   <div class="field">
-    <%= form.label :url %>
-    <%= form.url_field :url %>
+    <%= form.label :title %>
+    <%= form.text_field :title, id: "game_title_field" %>
   </div>
 
   <div class="field">
     <%= form.label :description %>
-    <%= form.text_area :description %>
+    <%= form.text_area :description, id: "game_description_field" %>
   </div>
 
   <div class="field">
+    <div id="preview_image" style="margin-top: 10px; display: none;">
+      <img id="preview_img" style="max-width: 100px; max-height: 100px;" />
+      <p>別の画像を使いたい場合は画像ファイルをアップロードしてください。</p>
+    </div>
     <%= form.label :image, "アイコン画像" %>
     <%= form.file_field :image %>
   </div>
+  
+  <%= hidden_field_tag :auto_fill_image_url, "", id: "auto_fill_image_url_field" %>
 
   <div class="actions">
     <%= form.submit %>
   </div>
 <% end %>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const autoFillBtn = document.getElementById('auto_fill_btn');
+  const urlField = document.getElementById('game_url_field');
+  const titleField = document.getElementById('game_title_field');
+  const descriptionField = document.getElementById('game_description_field');
+  const previewImage = document.getElementById('preview_image');
+  const previewImg = document.getElementById('preview_img');
+  const autoFillImageUrlField = document.getElementById('auto_fill_image_url_field');
+
+  autoFillBtn.addEventListener('click', function() {
+    const url = urlField.value.trim();
+    if (!url) {
+      alert('URLを入力してください');
+      return;
+    }
+
+    autoFillBtn.textContent = '取得中...';
+    autoFillBtn.disabled = true;
+
+    fetch('/games/auto_fill_from_url', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+      },
+      body: JSON.stringify({ url: url })
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        if (data.title) titleField.value = data.title;
+        if (data.description) descriptionField.value = data.description;
+        if (data.image_url) {
+          previewImg.src = data.image_url;
+          autoFillImageUrlField.value = data.image_url;
+          previewImage.style.display = 'block';
+        }
+        alert('情報を取得しました！');
+      } else {
+        alert(data.error || '情報を取得できませんでした');
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('エラーが発生しました');
+    })
+    .finally(() => {
+      autoFillBtn.textContent = '自動入力';
+      autoFillBtn.disabled = false;
+    });
+  });
+});
+</script>

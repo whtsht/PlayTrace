@@ -3,6 +3,7 @@ Rails.application.routes.draw do
     collection do
       get :unplayed
       get :played
+      post :auto_fill_from_url
     end
     member do
       get :edit_play_record

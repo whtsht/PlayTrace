@@ -19,6 +19,18 @@ class GamesController < ApplicationController
 
   def create
     @game = Game.new(game_params)
+    
+    if params[:game][:image].blank? && params[:auto_fill_image_url].present?
+      begin
+        require 'open-uri'
+        image_io = URI.open(params[:auto_fill_image_url])
+        filename = File.basename(URI.parse(params[:auto_fill_image_url]).path) rescue "icon.jpg"
+        @game.image.attach(io: image_io, filename: filename)
+      rescue
+        # TODO: 画像の取得に失敗した場合の処理を追加するか検討
+      end
+    end
+    
     if @game.save
       redirect_to unplayed_games_path, notice: "Game was successfully created."
     else
@@ -45,6 +57,50 @@ class GamesController < ApplicationController
     @game = Game.find(params[:id])
     @game.destroy
     redirect_to unplayed_games_path, notice: "ゲームが削除されました。"
+  end
+
+  def auto_fill_from_url
+    require 'open-uri'
+    require 'nokogiri'
+    
+    url = params[:url]
+    
+    begin
+      doc = Nokogiri::HTML(URI.open(url))
+      
+      title = doc.at('meta[property="og:title"]')&.[]('content') || 
+              doc.at('title')&.text&.strip
+      
+      description = doc.at('meta[property="og:description"]')&.[]('content') ||
+                    doc.at('meta[name="description"]')&.[]('content')
+      
+      image_url = doc.at('meta[property="og:image"]')&.[]('content') ||
+                  doc.at('link[rel="icon"]')&.[]('href') ||
+                  doc.at('link[rel="shortcut icon"]')&.[]('href')
+
+      image_url = to_absolute_image_url(url, image_url)
+
+      render json: {
+        success: true,
+        title: title,
+        description: description,
+        image_url: image_url
+      }
+    rescue => e
+      render json: {
+        success: false,
+        error: "情報を取得できませんでした。"
+      }
+    end
+  end
+
+  def to_absolute_image_url(url, image_url)
+    if image_url && !image_url.start_with?('http')
+      uri = URI.parse(url)
+      base_url = "#{uri.scheme}://#{uri.host}"
+      image_url = URI.join(base_url, image_url).to_s
+    end
+    image_url
   end
 
   private
