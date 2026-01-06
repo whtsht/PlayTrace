@@ -1,18 +1,18 @@
-<div class="games-grid">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 p-4">
   <% @games.each do |game| %>
-    <div class="game-card">
-      <%= link_to game, class: "game-link" do %>
-        <div class="game-image">
+    <div class="card bg-base-100 shadow-sm hover:shadow-md transition-shadow">
+      <%= link_to game, class: "block" do %>
+        <figure class="aspect-square bg-base-200 flex items-center justify-center">
           <% if game.image.attached? %>
-            <%= image_tag game.image, alt: game.title %>
+            <%= image_tag game.image, alt: game.title, class: "w-full h-full object-contain" %>
           <% else %>
-            <div class="no-image">
-              <span>📱</span>
-            </div>
+            <div class="text-5xl opacity-60">📱</div>
           <% end %>
-        </div>
-        <div class="game-title">
-          <%= game.title %>
+        </figure>
+        <div class="card-body p-2">
+          <h2 class="card-title text-sm justify-center text-center leading-tight">
+            <%= game.title %>
+          </h2>
         </div>
       <% end %>
     </div>
@@ -20,5 +20,7 @@
 </div>
 
 <% if params[:action] == 'unplayed' %>
-  <%= link_to "ゲーム追加", new_game_path, class: "add-game-btn" %>
+  <div class="p-4">
+    <%= link_to "ゲーム追加", new_game_path, class: "btn btn-primary" %>
+  </div>
 <% end %>

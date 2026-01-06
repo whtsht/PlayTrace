@@ -27,12 +27,5 @@
       <strong>ステータス:</strong>
       <%= game.status %>
     </p>
-
-    <div style="margin: 20px 0;">
-      <%= link_to "詳細を見る", game, class: "btn btn-primary" %>
-      <%= link_to "もう一度選ぶ", pick_unplayed_games_path, 
-                  class: "btn btn-secondary",
-                  data: { turbo_frame: "pick_result" } %>
-    </div>
   </div>
 <% end %>
