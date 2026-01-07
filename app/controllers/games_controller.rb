@@ -23,6 +23,13 @@ class GamesController < ApplicationController
     @recent_games = Game.order(created_at: :desc).limit(5)
 
     @progress_percentage = @total_games > 0 ? ((@played_count.to_f / @total_games) * 100).round(1) : 0
+
+    @daily_game_counts = Game.group("DATE(created_at)")
+                            .order("DATE(created_at)")
+                            .count
+                            .transform_keys { |date| Date.parse(date.to_s).strftime("%m/%d") }
+                            .to_a
+                            .last(30)
   end
 
   def new

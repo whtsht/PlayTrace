@@ -20,25 +20,68 @@
         <div class="text-sm text-cyber-text-secondary">未プレイ</div>
       </div>
     </div>
+  </div>
 
-    <!-- プレイ済み数 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-4xl md:text-5xl font-bold text-cyber-green-400 mb-2 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">
-          <%= @played_count %>
-        </div>
-        <div class="text-sm text-cyber-text-secondary">十分遊んだ</div>
-      </div>
-    </div>
-
-    <!-- 再プレイ予定数 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-4xl md:text-5xl font-bold text-cyber-green-300 mb-2 drop-shadow-[0_0_8px_rgba(134,239,172,0.8)]">
-          <%= @replay_soon_count + @replay_someday_count %>
-        </div>
-        <div class="text-sm text-cyber-text-secondary">再プレイ予定</div>
-      </div>
+  <!-- Chart.js -->
+  <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
+    <div class="h-64" 
+         data-controller="chart"
+         data-chart-type-value="line"
+         data-chart-data-value="<%= {
+           labels: @daily_game_counts.map(&:first),
+           datasets: [{
+             label: 'ゲーム登録数',
+             data: @daily_game_counts.map(&:last),
+             backgroundColor: 'rgba(34, 197, 94, 0.1)',
+             borderColor: '#22c55e',
+             borderWidth: 3,
+             pointBackgroundColor: '#10b981',
+             pointBorderColor: '#ffffff',
+             pointBorderWidth: 2,
+             pointRadius: 5,
+             pointHoverRadius: 8,
+             fill: true,
+             tension: 0.3
+           }]
+         }.to_json %>"
+         data-chart-options-value="<%= {
+           scales: {
+             y: {
+               beginAtZero: true,
+               grid: {
+                 color: 'rgba(34, 197, 94, 0.2)'
+               },
+               ticks: {
+                 color: '#10b981',
+                 stepSize: 1
+               }
+             },
+             x: {
+               grid: {
+                 color: 'rgba(34, 197, 94, 0.1)'
+               },
+               ticks: {
+                 color: '#10b981',
+                 maxTicksLimit: 15
+               }
+             }
+           },
+           plugins: {
+             legend: {
+               labels: {
+                 color: '#10b981'
+               }
+             },
+             tooltip: {
+               backgroundColor: 'rgba(0, 0, 0, 0.8)',
+               titleColor: '#10b981',
+               bodyColor: '#ffffff',
+               borderColor: '#10b981',
+               borderWidth: 1
+             }
+           }
+         }.to_json %>">
+      <canvas data-chart-target="canvas" class="w-full h-full"></canvas>
     </div>
   </div>
 
