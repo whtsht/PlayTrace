@@ -1,0 +1,101 @@
+<div data-controller="game-add-modal" class="inline-block">
+  <button type="button" data-action="game-add-modal#open" class="inline-flex items-center px-6 py-3 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 hover:shadow-cyber-green-500/50 transition-all duration-200">
+    ゲーム追加
+  </button>
+
+  <div data-game-add-modal-target="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="ゲーム追加">
+    <div class="absolute inset-0 bg-black/70" data-action="click->game-add-modal#close"></div>
+
+    <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto">
+      <div class="bg-cyber-darker rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.6)] border-2 border-cyber-border-subtle overflow-hidden">
+        <div class="p-5">
+          <%= form_with(model: Game.new, local: true, class: "space-y-6", data: { "game-add-modal-target": "form" }) do |form| %>
+            <div data-game-add-modal-target="stepUrl" class="space-y-4">
+              <div class="space-y-2">
+                <label class="block text-sm font-medium text-left text-cyber-green-500">サイトURL</label>
+                <%= form.url_field :url,
+                  placeholder: "https://example.com/game",
+                  class: "block w-full px-3 py-2 border border-cyber-border-dim bg-cyber-dark rounded-md shadow-sm text-cyber-text-primary focus:outline-none focus:ring-cyber-green-500 focus:border-cyber-green-500 sm:text-sm placeholder-cyber-text-muted",
+                  data: { "game-add-modal-target": "urlField" } %>
+              </div>
+
+              <div class="flex justify-between gap-3">
+                <button type="button" data-action="game-add-modal#close" class="inline-flex items-center px-5 py-2 border border-cyber-border-dim rounded-md bg-cyber-dark text-cyber-text-primary hover:border-cyber-green-500/50 hover:text-cyber-green-400 transition-all">
+                  閉じる
+                </button>
+                <button type="button" data-action="game-add-modal#next" data-game-add-modal-target="nextButton" class="inline-flex items-center px-5 py-2 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/40 hover:bg-cyber-green-500 transition-all duration-200">
+                  次へ
+                </button>
+              </div>
+            </div>
+
+            <div data-game-add-modal-target="stepDetails" class="space-y-5 hidden">
+              <div class="space-y-2">
+                <label class="block text-sm font-medium text-left text-cyber-green-500">タイトル</label>
+                <%= form.text_field :title,
+                  class: "block w-full px-3 py-2 border border-cyber-border-dim bg-cyber-dark rounded-md shadow-sm text-cyber-text-primary focus:outline-none focus:ring-cyber-green-500 focus:border-cyber-green-500 sm:text-sm placeholder-cyber-text-muted",
+                  placeholder: "ゲームタイトルを入力",
+                  data: { "game-add-modal-target": "titleField" } %>
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-sm font-medium text-left text-cyber-green-500">説明</label>
+                <%= form.text_area :description,
+                  rows: 4,
+                  class: "block w-full px-3 py-2 border border-cyber-border-dim bg-cyber-dark rounded-md shadow-sm text-cyber-text-primary focus:outline-none focus:ring-cyber-green-500 focus:border-cyber-green-500 sm:text-sm resize-none placeholder-cyber-text-muted",
+                  placeholder: "ゲームの説明を入力してください",
+                  data: { "game-add-modal-target": "descriptionField" } %>
+              </div>
+
+              <div class="space-y-2">
+                <div data-game-add-modal-target="previewImage" class="mb-3 hidden">
+                  <div class="bg-cyber-dark rounded-lg p-4 border border-cyber-border-bright">
+                    <img data-game-add-modal-target="previewImg" class="w-24 h-24 object-contain mx-auto" />
+                    <p class="text-sm text-center mt-2 text-cyber-text-secondary">別の画像を使いたい場合は画像ファイルをアップロードしてください。</p>
+                  </div>
+                </div>
+
+                <label class="block text-sm font-medium text-left text-cyber-green-500">アイコン画像</label>
+                <%= form.file_field :image, class: "block w-full text-sm text-cyber-text-secondary file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-cyber-green-900 file:text-cyber-green-400 hover:file:bg-cyber-green-800 file:cursor-pointer" %>
+              </div>
+
+              <%= hidden_field_tag :auto_fill_image_url, "", data: { "game-add-modal-target": "autoFillImageUrlField" } %>
+
+              <div class="space-y-2">
+                <span class="block text-sm font-medium text-left text-cyber-green-500">ステータス</span>
+                <div class="flex gap-6">
+                  <label class="inline-flex items-center gap-2 text-sm text-cyber-text-primary">
+                    <%= form.radio_button :status, :unplayed, checked: true, class: "text-cyber-green-500 focus:ring-cyber-green-500", data: { action: "change->game-add-modal#togglePlaytime" } %>
+                    未プレイ
+                  </label>
+                  <label class="inline-flex items-center gap-2 text-sm text-cyber-text-primary">
+                    <%= form.radio_button :status, :played, class: "text-cyber-green-500 focus:ring-cyber-green-500", data: { action: "change->game-add-modal#togglePlaytime" } %>
+                    プレイ済み
+                  </label>
+                </div>
+              </div>
+
+              <div data-game-add-modal-target="playtimeContainer" class="space-y-2 hidden">
+                <label class="block text-sm font-medium text-left text-cyber-green-500">プレイ時間（分）</label>
+                <%= form.number_field :playtime,
+                  step: 0.1,
+                  min: 0,
+                  class: "block w-full px-3 py-2 border border-cyber-border-dim bg-cyber-dark rounded-md shadow-sm text-cyber-text-primary focus:outline-none focus:ring-cyber-green-500 focus:border-cyber-green-500 sm:text-sm placeholder-cyber-text-muted",
+                  placeholder: "30",
+                  data: { "game-add-modal-target": "playtimeField" } %>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2">
+                <button type="button" data-action="game-add-modal#close" class="inline-flex items-center px-5 py-2 border border-cyber-border-dim rounded-md bg-cyber-dark text-cyber-text-primary hover:border-cyber-green-500/50 hover:text-cyber-green-400 transition-all">
+                  閉じる
+                </button>
+
+                <%= form.submit "追加", class: "inline-flex items-center px-6 py-2 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/40 hover:bg-cyber-green-500 transition-all duration-200" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

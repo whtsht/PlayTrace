@@ -144,10 +144,10 @@ class GamesController < ApplicationController
   private
 
   def game_params
-    params.require(:game).permit(:title, :url, :description, :image)
+    params.require(:game).permit(:title, :url, :description, :image, :status, :playtime)
   end
 
   def play_record_params
-    params.require(:game).permit(:playtime, :diary, :status)
+    params.require(:game).permit(:playtime, :status)
   end
 end

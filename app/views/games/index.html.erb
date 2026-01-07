@@ -19,6 +19,6 @@
 
 <% if params[:action] == 'unplayed' %>
   <div class="p-4 text-center">
-    <%= link_to "ゲーム追加", new_game_path, class: "inline-flex items-center px-6 py-3 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 hover:shadow-cyber-green-500/50 transition-all duration-200" %>
+    <%= render "add_game_modal" %>
   </div>
 <% end %>

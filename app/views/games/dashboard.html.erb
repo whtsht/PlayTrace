@@ -1,171 +1,22 @@
-<div class="space-y-6">
-  <!-- 基本統計カードセクション -->
-  <div class="grid grid-cols-2 gap-4">
-    <!-- ゲーム総数 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-4xl md:text-5xl font-bold text-cyber-green-400 mb-2 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">
-          <%= @total_games %>
-        </div>
-        <div class="text-sm text-cyber-text-secondary">ゲーム総数</div>
-      </div>
-    </div>
-
-    <!-- 未プレイ数 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-4xl md:text-5xl font-bold text-cyber-green-400 mb-2 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">
-          <%= @unplayed_count %>
-        </div>
-        <div class="text-sm text-cyber-text-secondary">未プレイ</div>
-      </div>
-    </div>
+<div data-controller="tabs" class="space-y-6">
+  <div class="border-b border-cyber-border-subtle">
+    <nav class="flex space-x-4" aria-label="Tabs">
+      <button data-tabs-target="tab" data-tab="statistics" data-action="click->tabs#switch" 
+              class="px-6 py-3 text-sm font-medium border-b-2 transition-all duration-200 border-cyber-green-400 text-cyber-green-400 bg-cyber-darker">
+        統計
+      </button>
+      <button data-tabs-target="tab" data-tab="registration" data-action="click->tabs#switch"
+              class="px-6 py-3 text-sm font-medium border-b-2 transition-all duration-200 border-transparent text-cyber-text-secondary hover:text-cyber-text-primary hover:border-cyber-border-dim">
+        登録情報
+      </button>
+    </nav>
   </div>
 
-  <!-- Chart.js -->
-  <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
-    <div class="h-64" 
-         data-controller="chart"
-         data-chart-type-value="line"
-         data-chart-data-value="<%= {
-           labels: @daily_game_counts.map(&:first),
-           datasets: [{
-             label: 'ゲーム登録数',
-             data: @daily_game_counts.map(&:last),
-             backgroundColor: 'rgba(34, 197, 94, 0.1)',
-             borderColor: '#22c55e',
-             borderWidth: 3,
-             pointBackgroundColor: '#10b981',
-             pointBorderColor: '#ffffff',
-             pointBorderWidth: 2,
-             pointRadius: 5,
-             pointHoverRadius: 8,
-             fill: true,
-             tension: 0.3
-           }]
-         }.to_json %>"
-         data-chart-options-value="<%= {
-           scales: {
-             y: {
-               beginAtZero: true,
-               grid: {
-                 color: 'rgba(34, 197, 94, 0.2)'
-               },
-               ticks: {
-                 color: '#10b981',
-                 stepSize: 1
-               }
-             },
-             x: {
-               grid: {
-                 color: 'rgba(34, 197, 94, 0.1)'
-               },
-               ticks: {
-                 color: '#10b981',
-                 maxTicksLimit: 15
-               }
-             }
-           },
-           plugins: {
-             legend: {
-               labels: {
-                 color: '#10b981'
-               }
-             },
-             tooltip: {
-               backgroundColor: 'rgba(0, 0, 0, 0.8)',
-               titleColor: '#10b981',
-               bodyColor: '#ffffff',
-               borderColor: '#10b981',
-               borderWidth: 1
-             }
-           }
-         }.to_json %>">
-      <canvas data-chart-target="canvas" class="w-full h-full"></canvas>
-    </div>
+  <div data-tabs-target="panel" data-panel="statistics" class="space-y-6">
+    <%= render 'games/dashboard/statistics_tab' %>
   </div>
 
-  <!-- プレイ時間統計カードセクション -->
-  <div class="grid grid-cols-3 gap-4">
-    <!-- 合計プレイ時間 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-4 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-3xl font-bold text-cyber-green-400 mb-1 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">
-          <%= @total_playtime %>
-        </div>
-        <div class="text-xs text-cyber-text-muted mb-1">分</div>
-        <% if @total_playtime >= 60 %>
-          <div class="text-xs text-cyber-text-secondary">(<%= (@total_playtime / 60.0).round(1) %>時間)</div>
-        <% end %>
-        <div class="text-sm text-cyber-text-secondary mt-2">合計プレイ時間</div>
-      </div>
-    </div>
-
-    <!-- 平均プレイ時間 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-4 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-3xl font-bold text-cyber-green-400 mb-1 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">
-          <%= @average_playtime %>
-        </div>
-        <div class="text-xs text-cyber-text-muted mb-1">分</div>
-        <% if @average_playtime >= 60 %>
-          <div class="text-xs text-cyber-text-secondary">(<%= (@average_playtime / 60.0).round(1) %>時間)</div>
-        <% end %>
-        <div class="text-sm text-cyber-text-secondary mt-2">平均プレイ時間</div>
-      </div>
-    </div>
-
-    <!-- 最大プレイ時間 -->
-    <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-4 hover:shadow-cyber-green-900/50 hover:border-cyber-border-dim transition-all duration-300">
-      <div class="text-center">
-        <div class="text-3xl font-bold text-cyber-green-400 mb-1 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">
-          <%= @max_playtime %>
-        </div>
-        <div class="text-xs text-cyber-text-muted mb-1">分</div>
-        <% if @max_playtime >= 60 %>
-          <div class="text-xs text-cyber-text-secondary">(<%= (@max_playtime / 60.0).round(1) %>時間)</div>
-        <% end %>
-        <div class="text-sm text-cyber-text-secondary mt-2">最大プレイ時間</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 進捗率視覚化セクション -->
-  <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
-    <h2 class="text-lg font-bold text-cyber-green-400 mb-4 drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]">プレイ完了率</h2>
-    <div class="relative w-full h-8 bg-cyber-dark rounded-full border border-cyber-border-subtle overflow-hidden">
-      <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-cyber-green-600 to-cyber-green-400 shadow-[0_0_16px_rgba(34,197,94,0.6)] transition-all duration-500"
-           style="width: <%= @progress_percentage %>%">
-      </div>
-      <div class="absolute inset-0 flex items-center justify-center text-cyber-text-primary font-bold text-sm">
-        <%= @progress_percentage %>%
-      </div>
-    </div>
-    <div class="text-center text-xs text-cyber-text-muted mt-2">
-      （遊んだ: <%= @played_count %> / 総数: <%= @total_games %>）
-    </div>
-  </div>
-
-  <!-- 最近のアクティビティセクション -->
-  <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
-    <h2 class="text-lg font-bold text-cyber-green-400 mb-4 drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]">最近追加されたゲーム</h2>
-    <% if @recent_games.any? %>
-      <div class="space-y-2">
-        <% @recent_games.each do |game| %>
-          <%= link_to game, class: "block" do %>
-            <div class="bg-cyber-dark rounded-md p-3 border border-cyber-border-subtle hover:border-cyber-border-dim hover:bg-cyber-darker transition-colors">
-              <div class="flex justify-between items-center">
-                <span class="text-cyber-text-primary truncate flex-1"><%= game.title %></span>
-                <span class="text-xs text-cyber-text-muted ml-2"><%= game.created_at.strftime('%m/%d') %></span>
-              </div>
-            </div>
-          <% end %>
-        <% end %>
-      </div>
-    <% else %>
-      <div class="text-center text-cyber-text-secondary py-4">
-        まだゲームが追加されていません
-      </div>
-    <% end %>
+  <div data-tabs-target="panel" data-panel="registration" class="hidden space-y-6">
+    <%= render 'games/dashboard/registration_info_tab' %>
   </div>
 </div>
