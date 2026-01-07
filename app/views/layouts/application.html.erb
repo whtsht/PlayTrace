@@ -24,8 +24,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
 
-  <body class="bg-cyber-black min-h-screen text-cyber-text-primary pb-24">
-    <div class="max-w-2xl mx-auto px-4 pt-6">
+  <body class="bg-cyber-black min-h-screen text-cyber-text-primary overflow-y-scroll">
+    <div class="max-w-2xl mx-auto px-4 pt-6 pb-32">
       <%= yield %>
     </div>
 
@@ -33,23 +33,23 @@
     <nav class="fixed bottom-0 left-0 right-0">
       <div class="max-w-2xl mx-auto px-4 pb-4">
         <div class="max-w-md mx-auto bg-cyber-darker/95 backdrop-blur-lg border border-cyber-border-dim rounded-2xl shadow-[0_-4px_16px_rgba(0,0,0,0.4),0_0_24px_rgba(34,197,94,0.1)] py-3 px-4">
-          <div class="flex justify-evenly items-center">
-            <%= link_to unplayed_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'unplayed' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+          <div class="flex items-center">
+            <%= link_to unplayed_games_path, class: "flex flex-1 flex-col items-center justify-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'unplayed' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_12px_rgba(34,197,94,0.9))_drop-shadow(0_0_6px_rgba(34,197,94,1))_drop-shadow(0_0_3px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
               <i data-lucide="gamepad-2" class="w-6 h-6"></i>
               <span class="text-xs font-medium">未プレイ</span>
             <% end %>
 
-            <%= link_to played_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'played' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+            <%= link_to played_games_path, class: "flex flex-1 flex-col items-center justify-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'played' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_12px_rgba(34,197,94,0.9))_drop-shadow(0_0_6px_rgba(34,197,94,1))_drop-shadow(0_0_3px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
               <i data-lucide="check-circle" class="w-6 h-6"></i>
               <span class="text-xs font-medium">プレイ済み</span>
             <% end %>
 
-            <%= link_to pick_games_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'pick_games' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+            <%= link_to pick_games_games_path, class: "flex flex-1 flex-col items-center justify-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'pick_games' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_12px_rgba(34,197,94,0.9))_drop-shadow(0_0_6px_rgba(34,197,94,1))_drop-shadow(0_0_3px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
               <i data-lucide="dice-5" class="w-6 h-6"></i>
               <span class="text-xs font-medium">選ぶ</span>
             <% end %>
 
-            <%= link_to dashboard_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'dashboard' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+            <%= link_to dashboard_games_path, class: "flex flex-1 flex-col items-center justify-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'dashboard' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_12px_rgba(34,197,94,0.9))_drop-shadow(0_0_6px_rgba(34,197,94,1))_drop-shadow(0_0_3px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
               <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
               <span class="text-xs font-medium">ダッシュボード</span>
             <% end %>
