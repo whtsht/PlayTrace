@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :games do
     collection do
+      get :dashboard
       get :unplayed
       get :played
       post :auto_fill_from_url

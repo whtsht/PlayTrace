@@ -9,6 +9,22 @@ class GamesController < ApplicationController
     render :index
   end
 
+  def dashboard
+    @total_games = Game.count
+    @unplayed_count = Game.where(status: :unplayed).count
+    @played_count = Game.where(status: :played).count
+    @replay_soon_count = Game.where(status: :replay_soon).count
+    @replay_someday_count = Game.where(status: :replay_someday).count
+
+    @total_playtime = Game.sum(:playtime) || 0
+    @average_playtime = Game.where.not(playtime: nil).average(:playtime)&.round(1) || 0
+    @max_playtime = Game.maximum(:playtime) || 0
+
+    @recent_games = Game.order(created_at: :desc).limit(5)
+
+    @progress_percentage = @total_games > 0 ? ((@played_count.to_f / @total_games) * 100).round(1) : 0
+  end
+
   def new
     @game = Game.new
   end
