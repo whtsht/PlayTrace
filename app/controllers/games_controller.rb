@@ -1,12 +1,10 @@
 class GamesController < ApplicationController
   def unplayed
     @games = Game.where(status: :unplayed).order(created_at: :desc)
-    render :index
   end
 
   def played
     @games = Game.where.not(status: :unplayed).order(created_at: :desc)
-    render :index
   end
 
   def dashboard
