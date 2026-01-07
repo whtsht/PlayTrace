@@ -56,3 +56,8 @@ input:-webkit-autofill::first-line {
   font-family: inherit;
   font-size: inherit;
 }
+
+/* Radial gradient utility for enhanced icon backgrounds */
+.bg-gradient-radial {
+  background-image: radial-gradient(circle, var(--tw-gradient-stops));
+}
