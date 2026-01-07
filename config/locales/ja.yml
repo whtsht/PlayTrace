@@ -4,6 +4,4 @@ ja:
       game:
         statuses:
           unplayed: "未プレイ"
-          played: "十分遊んだ"
-          replay_someday: "またいつか遊ぶ"
-          replay_soon: "近いうちにまた遊ぶ"
+          played: "プレイ済み"

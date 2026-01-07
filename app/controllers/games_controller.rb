@@ -13,8 +13,6 @@ class GamesController < ApplicationController
     @total_games = Game.count
     @unplayed_count = Game.where(status: :unplayed).count
     @played_count = Game.where(status: :played).count
-    @replay_soon_count = Game.where(status: :replay_soon).count
-    @replay_someday_count = Game.where(status: :replay_someday).count
 
     @total_playtime = Game.sum(:playtime) || 0
     @average_playtime = Game.where.not(playtime: nil).average(:playtime)&.round(1) || 0
@@ -63,7 +61,7 @@ class GamesController < ApplicationController
 
   def edit_play_record
     @game = Game.find(params[:id])
-    @game.status = :replay_soon
+    @game.status = :played
   end
 
   def update_play_record

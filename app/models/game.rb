@@ -1,7 +1,7 @@
 class Game < ApplicationRecord
   has_one_attached :image
 
-  enum :status, { unplayed: 0, played: 1, replay_someday: 2, replay_soon: 3 }
+  enum :status, { unplayed: 0, played: 1 }
 
   validates :title, presence: true
   validates :url, presence: true

@@ -22,16 +22,12 @@
         <%= form.label :status, "ステータス", class: "block text-sm font-medium text-cyber-green-500" %>
         <div class="space-y-2 bg-cyber-dark p-4 rounded-md border border-cyber-border-subtle">
           <div class="flex items-center">
-            <%= form.radio_button :status, :replay_soon, class: "w-4 h-4 text-cyber-green-600 border-cyber-border-dim focus:ring-cyber-green-500 bg-cyber-dark" %>
-            <%= form.label :status_replay_soon, "近いうちにまた遊ぶ", class: "ml-3 text-cyber-text-primary" %>
-          </div>
-          <div class="flex items-center">
-            <%= form.radio_button :status, :replay_someday, class: "w-4 h-4 text-cyber-green-600 border-cyber-border-dim focus:ring-cyber-green-500 bg-cyber-dark" %>
-            <%= form.label :status_replay_someday, "またいつか遊ぶ", class: "ml-3 text-cyber-text-primary" %>
+            <%= form.radio_button :status, :unplayed, class: "w-4 h-4 text-cyber-green-600 border-cyber-border-dim focus:ring-cyber-green-500 bg-cyber-dark" %>
+            <%= form.label :status_unplayed, "未プレイ", class: "ml-3 text-cyber-text-primary" %>
           </div>
           <div class="flex items-center">
             <%= form.radio_button :status, :played, class: "w-4 h-4 text-cyber-green-600 border-cyber-border-dim focus:ring-cyber-green-500 bg-cyber-dark" %>
-            <%= form.label :status_played, "十分遊んだ", class: "ml-3 text-cyber-text-primary" %>
+            <%= form.label :status_played, "プレイ済み", class: "ml-3 text-cyber-text-primary" %>
           </div>
         </div>
       </div>
