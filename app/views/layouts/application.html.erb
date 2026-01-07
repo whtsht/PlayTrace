@@ -21,18 +21,45 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
 
-  <body class="bg-cyber-black min-h-screen text-cyber-text-primary">
-    <div class="max-w-[70%] mx-auto">
-      <nav class="bg-cyber-darker shadow-lg shadow-cyber-green-900/20 mb-6 p-4 rounded-lg border border-cyber-border-subtle">
-        <div class="flex space-x-4">
-          <%= link_to "未プレイ", unplayed_games_path, class: "px-4 py-2 rounded-md font-medium transition-all duration-300 #{params[:action] == 'unplayed' ? 'bg-cyber-green-600 text-cyber-black shadow-lg shadow-cyber-green-600/50' : 'text-cyber-text-secondary hover:bg-cyber-dark hover:text-cyber-green-400 border border-cyber-border-dim hover:border-cyber-border-bright'}" %>
-          <%= link_to "プレイ済み", played_games_path, class: "px-4 py-2 rounded-md font-medium transition-all duration-300 #{params[:action] == 'played' ? 'bg-cyber-green-600 text-cyber-black shadow-lg shadow-cyber-green-600/50' : 'text-cyber-text-secondary hover:bg-cyber-dark hover:text-cyber-green-400 border border-cyber-border-dim hover:border-cyber-border-bright'}" %>
-          <%= link_to "ゲームを選ぶ", pick_games_games_path, class: "px-4 py-2 rounded-md font-medium transition-all duration-300 #{params[:action] == 'pick_games' ? 'bg-cyber-green-600 text-cyber-black shadow-lg shadow-cyber-green-600/50' : 'text-cyber-text-secondary hover:bg-cyber-dark hover:text-cyber-green-400 border border-cyber-border-dim hover:border-cyber-border-bright'}" %>
-        </div>
-      </nav>
+  <body class="bg-cyber-black min-h-screen text-cyber-text-primary pb-24">
+    <div class="max-w-2xl mx-auto px-4 pt-6">
       <%= yield %>
     </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0">
+      <div class="max-w-2xl mx-auto px-4 pb-4">
+        <div class="max-w-md mx-auto bg-cyber-darker/95 backdrop-blur-lg border border-cyber-border-dim rounded-2xl shadow-[0_-4px_16px_rgba(0,0,0,0.4),0_0_24px_rgba(34,197,94,0.1)] py-3 px-4">
+          <div class="flex justify-evenly items-center">
+            <%= link_to unplayed_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'unplayed' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+              <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+              <span class="text-xs font-medium">未プレイ</span>
+            <% end %>
+
+            <%= link_to played_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'played' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+              <i data-lucide="check-circle" class="w-6 h-6"></i>
+              <span class="text-xs font-medium">プレイ済み</span>
+            <% end %>
+
+            <%= link_to pick_games_games_path, class: "flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300 #{params[:action] == 'pick_games' ? 'text-cyber-green-400 [filter:drop-shadow(0_0_8px_rgba(34,197,94,0.8))_drop-shadow(0_0_4px_rgba(34,197,94,1))]' : 'text-cyber-text-secondary hover:text-cyber-green-400'}" do %>
+              <i data-lucide="dice-5" class="w-6 h-6"></i>
+              <span class="text-xs font-medium">選ぶ</span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <script>
+      document.addEventListener('turbo:load', function() {
+        lucide.createIcons();
+      });
+      document.addEventListener('turbo:render', function() {
+        lucide.createIcons();
+      });
+    </script>
   </body>
 </html>

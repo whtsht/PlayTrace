@@ -1,5 +1,4 @@
-<div class="max-w-2xl mx-auto p-6">
-  <div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
+<div class="bg-cyber-darker rounded-lg shadow-lg shadow-cyber-green-900/30 border border-cyber-border-subtle p-6">
     <h1 class="text-2xl font-bold text-cyber-green-400 mb-6 border-b border-cyber-border-dim pb-4"><%= @game.title %> - プレイ記録</h1>
 
     <%= form_with(model: @game, url: update_play_record_game_path(@game), method: :patch, local: true, class: "space-y-6") do |form| %>
@@ -47,5 +46,4 @@
         <%= link_to "戻る", @game, class: "inline-flex items-center px-4 py-2 text-cyber-text-secondary border border-cyber-border-dim rounded-md hover:border-cyber-border-bright hover:text-cyber-green-400 transition-colors" %>
       </div>
     <% end %>
-  </div>
 </div>

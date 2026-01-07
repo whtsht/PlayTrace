@@ -105,7 +105,9 @@ class GamesController < ApplicationController
     if @game
       render partial: "pick_result_frame", locals: { game: @game }
     else
-      render partial: "pick_no_result_frame", locals: { message: "未プレイのゲームがありません。" }
+      render partial: "pick_no_result_frame", locals: {
+        message: "未プレイのゲームがありません。"
+      }
     end
   end
 
@@ -114,7 +116,9 @@ class GamesController < ApplicationController
     if @game
       render partial: "pick_result_frame", locals: { game: @game }
     else
-      render partial: "pick_no_result_frame", locals: { message: "選択可能なゲームがありません。" }
+      render partial: "pick_no_result_frame", locals: {
+        message: "選択可能なゲームがありません。"
+      }
     end
   end
 
