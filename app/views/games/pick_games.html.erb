@@ -3,11 +3,6 @@
                 method: :get,
                 class: "block w-full px-6 py-4 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 transition-all text-center",
                 data: { turbo_frame: "pick_result" } %>
-
-    <%= link_to "遊んだゲームから1つ選ぶ", pick_played_games_path,
-                method: :get,
-                class: "block w-full px-6 py-4 bg-cyber-dark text-cyber-text-secondary border border-cyber-border-bright font-medium rounded-md hover:bg-cyber-darker hover:border-cyber-green-500 hover:text-cyber-green-400 transition-all text-center",
-                data: { turbo_frame: "pick_result" } %>
   </div>
 
 <%= turbo_frame_tag "pick_result" do %>
