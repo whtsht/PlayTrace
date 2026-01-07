@@ -32,9 +32,9 @@
         </div>
       </div>
 
-      <div class="flex gap-4 pt-4">
-        <%= form.submit "保存", class: "flex-1 inline-flex justify-center items-center px-6 py-3 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyber-green-500 transition-all duration-200" %>
-        <%= link_to "戻る", @game, class: "inline-flex items-center px-4 py-2 text-cyber-text-secondary border border-cyber-border-dim rounded-md hover:border-cyber-border-bright hover:text-cyber-green-400 transition-colors" %>
+      <div class="flex items-center justify-end gap-4 pt-4 border-t border-cyber-border-dim">
+        <%= link_to "キャンセル", game_path(@game), class: "text-cyber-text-secondary hover:text-cyber-text-primary transition-colors" %>
+        <%= form.submit "保存", class: "px-4 py-2 bg-cyber-green-600 text-cyber-black font-medium rounded-md shadow-lg shadow-cyber-green-600/50 hover:bg-cyber-green-500 transition-all cursor-pointer" %>
       </div>
     <% end %>
 </div>
