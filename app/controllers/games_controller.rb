@@ -3,6 +3,10 @@ class GamesController < ApplicationController
     @games = Game.where(status: :unplayed).order(created_at: :desc)
   end
 
+  def firebase_sessions
+    raise "[debug firebase_sessions] params #{params.inspect}"
+  end
+
   def played
     @games = Game.where.not(status: :unplayed).order(created_at: :desc)
   end

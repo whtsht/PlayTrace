@@ -43,6 +43,9 @@ gem "image_processing", "~> 1.2"
 # Add Tailwind CSS
 gem "tailwindcss-rails"
 
+# A ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard
+gem "jwt"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
