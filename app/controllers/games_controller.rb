@@ -20,7 +20,7 @@ class GamesController < ApplicationController
     @average_playtime = Game.where.not(playtime: nil).average(:playtime)&.round(1) || 0
     @max_playtime = Game.maximum(:playtime) || 0
 
-    @recent_games = Game.order(created_at: :desc).limit(5)
+    @recent_games = Game.order(created_at: :desc).limit(3)
 
     @progress_percentage = @total_games > 0 ? ((@played_count.to_f / @total_games) * 100).round(1) : 0
 
@@ -82,8 +82,11 @@ class GamesController < ApplicationController
     redirect_to unplayed_games_path, notice: "ゲームが削除されました。"
   end
 
-  # TODO: 文字化けする
+  # TODO:
+  # 文字化けする
   # https://play.google.com/store/apps/details?id=com.hidea.cat&hl=ja
+  # <br>タグ → 改行に変換
+  # https://plicy.net/GamePlay/155561
   def auto_fill_from_url
     require "open-uri"
     require "nokogiri"
